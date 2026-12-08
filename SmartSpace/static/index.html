@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Space</title>
+<!-- Liquid glass web component (simple-liquid-glass, MIT). Stored locally so the demo works offline. -->
+<script type="module" src="/static/vendor/liquid-glass.js"></script>
+<style>
+:root{
+  --ink:#0f2530;--ink-2:#34505c;--muted:#647b85;
+  --teal:#0e6f7c;--teal-d:#0a4f59;--teal-b:#13808e;--sea:#d6ecee;
+  --brass:#b8862b;--brass-l:#f6ecd6;--bad:#b4413a;--bad-l:#f8e3e1;
+  --f1:#0a4f59;--f2:#0e6f7c;--f3:#3a9aa5;--f4:#7cc0c8;--f5:#b5dde1;
+  --glass:rgba(255,255,255,.66);--glass-strong:rgba(255,255,255,.84);--glass-edge:rgba(255,255,255,.75);
+  --hair:rgba(15,37,48,.08);--hair-2:rgba(15,37,48,.14);
+  --sh-sm:0 1px 2px rgba(15,37,48,.06),0 1px 1px rgba(15,37,48,.03);
+  --sh-md:0 1px 2px rgba(15,37,48,.05),0 10px 30px -10px rgba(15,37,48,.16);
+  --sh-lg:0 2px 6px rgba(15,37,48,.08),0 28px 60px -18px rgba(15,37,48,.32);
+  --r-lg:22px;--r-md:16px;--r-sm:12px;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
+  --font:"Segoe UI Variable Text","Segoe UI Variable",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;
+  --font-d:"Segoe UI Variable Display","Segoe UI Variable",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,system-ui,sans-serif;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.55 var(--font);color:var(--ink);background:#e9f0f1;display:flex;min-height:100vh;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* Static ambient light behind the glass (never moves, so it is safe for motion-sensitive users) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(42vw 42vw at 8% -6%,rgba(14,111,124,.30),transparent 62%),
+    radial-gradient(38vw 38vw at 104% 12%,rgba(124,192,200,.42),transparent 60%),
+    radial-gradient(46vw 40vw at 70% 112%,rgba(184,134,43,.20),transparent 60%),
+    linear-gradient(180deg,#eef4f5,#e6eef0)}
+
+/* ---------- Sidebar: heavy dark glass = structural region ---------- */
+aside{width:252px;flex:none;position:sticky;top:14px;height:calc(100vh - 28px);margin:14px 0 14px 14px;padding:20px 14px;
+  display:flex;flex-direction:column;color:#d4e8ec;border-radius:var(--r-lg);
+  background:rgba(11,38,46,.86);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+  border:1px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),var(--sh-lg)}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 8px 20px}
+.logo{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,#2fb3c2,#0e6f7c 55%,#0a4f59);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -6px rgba(47,179,194,.7)}
+.logo svg{width:22px;height:22px}
+aside h1{font:700 18px/1.15 var(--font-d);margin:0;color:#fff;letter-spacing:-.015em}
+aside p{margin:2px 0 0;font-size:12px;line-height:1.35;color:#8fb3ba;letter-spacing:.005em}
+nav{position:relative;display:flex;flex-direction:column;gap:2px}
+nav button{position:relative;z-index:1;display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;
+  color:#bcd6dc;font:500 14.5px/1 var(--font);padding:11px 12px;border-radius:12px;cursor:pointer;
+  transition:color 160ms ease,background-color 160ms ease,transform 120ms var(--ease-out)}
+nav button svg{width:18px;height:18px;flex:none;opacity:.85}
+nav button:active{transform:scale(.97)}
+nav button[aria-current=true]{color:#fff}
+nav button[aria-current=true] svg{opacity:1}
+/* One pill slides to the active item (spatial continuity) */
+.nav-pill{position:absolute;left:0;right:0;top:0;height:42px;border-radius:12px;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(47,179,194,.55),rgba(14,111,124,.85));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 20px -8px rgba(47,179,194,.75);
+  transition:transform 280ms var(--ease-out),height 280ms var(--ease-out);opacity:0}
+.nav-pill.ready{opacity:1}
+.side-foot{margin-top:auto;padding:14px 10px 2px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:#7fa3ab;line-height:1.5}
+.side-foot b{display:block;color:#cfe5e9;font-weight:600;font-size:12.5px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3ddc97;margin-right:6px;box-shadow:0 0 0 3px rgba(61,220,151,.18);vertical-align:1px}
+
+/* ---------- Main column ---------- */
+main{flex:1;padding:30px 38px 56px;min-width:0;max-width:1280px}
+h2{font:700 30px/1.15 var(--font-d);margin:0 0 6px;letter-spacing:-.022em}
+h3{font:650 16px/1.3 var(--font-d);margin:26px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;max-width:72ch;font-size:15px}
+.eyebrow{display:inline-block;font-size:11.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+
+/* Light glass cards = interactive content */
+.panel{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+  border:1px solid var(--glass-edge);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:18px;box-shadow:var(--sh-md)}
+details.panel>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font-weight:600}
+details.panel>summary::-webkit-details-marker{display:none}
+details.panel>summary::before{content:"";width:22px;height:22px;border-radius:7px;flex:none;
+  background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;
+  transition:transform 200ms var(--ease-out)}
+details.panel[open]>summary::before{transform:rotate(45deg)}
+
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+label{display:flex;flex-direction:column;font-size:12.5px;font-weight:500;color:var(--muted);gap:5px;letter-spacing:.005em}
+input,select{font:inherit;font-size:14.5px;height:40px;padding:0 12px;border:1px solid var(--hair-2);border-radius:var(--r-sm);
+  background:rgba(255,255,255,.92);color:var(--ink);min-width:0;box-shadow:inset 0 1px 1px rgba(15,37,48,.04);
+  transition:border-color 160ms ease,box-shadow 160ms ease}
+input::placeholder{color:#9aacb3}
+input:focus,select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(14,111,124,.16)}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer;
+  background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23647b85' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center/16px no-repeat}
+input[type=checkbox]{height:auto;width:17px;height:17px;padding:0;margin:0 7px 0 0;accent-color:var(--teal);box-shadow:none}
+label.chk{flex-direction:row;align-items:center;color:var(--ink);font-size:14px;height:40px}
+
+button.btn{font:600 14.5px/1 var(--font);height:40px;padding:0 18px;border-radius:var(--r-sm);cursor:pointer;color:#fff;
+  border:1px solid rgba(10,79,89,.55);background:linear-gradient(180deg,var(--teal-b),var(--teal));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 1px 2px rgba(10,79,89,.25),0 6px 14px -6px rgba(14,111,124,.55);
+  transition:transform 120ms var(--ease-out),filter 160ms ease,box-shadow 160ms ease}
+button.btn:active{transform:scale(.97)}
+button.btn.alt{color:var(--teal-d);background:rgba(255,255,255,.9);border-color:var(--hair-2);box-shadow:var(--sh-sm)}
+button.del{background:none;border:0;color:var(--bad);cursor:pointer;font:500 13.5px/1 var(--font);padding:7px 10px;border-radius:8px;
+  transition:background-color 160ms ease,transform 120ms var(--ease-out)}
+button.del:active{transform:scale(.96)}
+:focus-visible{outline:3px solid rgba(184,134,43,.85);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  nav button:not([aria-current=true]):hover{background:rgba(255,255,255,.06);color:#e6f3f5}
+  button.btn:hover{filter:brightness(1.07)}
+  button.btn.alt:hover{background:#fff;border-color:rgba(14,111,124,.35)}
+  button.del:hover{background:var(--bad-l)}
+  tr:hover td{background:rgba(14,111,124,.045)}
+  .rec:hover{box-shadow:var(--sh-md)}
+}
+
+/* Data banner */
+#banner .warn,#banner .ok{display:flex;gap:10px;align-items:flex-start;border-radius:var(--r-md);padding:11px 15px;margin:0 0 22px;font-size:13.5px;line-height:1.45;
+  border:1px solid rgba(184,134,43,.22);background:rgba(246,236,214,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#4d3a12}
+#banner .warn::before{content:"i";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:700 12px/1 var(--font);
+  color:#fff;background:var(--brass);margin-top:1px}
+
+/* ---------- Dashboard ---------- */
+.hero-wrap{position:relative;margin:4px 0 26px;isolation:isolate;border-radius:26px;overflow:hidden;box-shadow:var(--sh-md)}
+/* Colourful shapes behind the glass so the refraction has something to bend */
+.hero-wrap::before,.hero-wrap::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.hero-wrap::before{width:220px;height:220px;left:-130px;top:-135px;opacity:.75;background:radial-gradient(circle at 60% 60%,#2fb3c2,#0e6f7c 72%)}
+.hero-wrap::after{width:200px;height:200px;right:-60px;bottom:-125px;opacity:.7;background:radial-gradient(circle at 40% 40%,#e2b65a,#b8862b 72%)}
+liquid-glass.hero{display:block;width:100%;height:148px;border-radius:26px;color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:100%;align-items:center;padding:0 10px}
+.stat{padding:6px 18px;border-left:1px solid rgba(15,37,48,.10);min-width:0;animation:rise 420ms var(--ease-out) both}
+.stat:first-child{border-left:0}
+.stat b{display:block;font:700 34px/1.1 var(--font-d);letter-spacing:-.025em;color:var(--teal-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat b.word{font-size:22px;line-height:1.55;letter-spacing:-.015em}
+.stat span{display:block;font-size:12.5px;font-weight:500;color:var(--ink-2);margin-top:4px}
+.list{background:var(--glass-strong);border:1px solid var(--glass-edge);border-radius:var(--r-lg);box-shadow:var(--sh-md);overflow:hidden;
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.recent-item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:13px 18px;border-top:1px solid var(--hair);animation:rise 380ms var(--ease-out) both}
+.recent-item:first-child{border-top:0}
+.pid{font:650 12.5px/1 var(--mono);color:var(--teal-d);background:rgba(14,111,124,.09);padding:7px 9px;border-radius:9px}
+.recent-item .t{min-width:0}.recent-item .t b{font-weight:600}
+.recent-item .t small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.score{font:700 13.5px/1 var(--font);font-variant-numeric:tabular-nums;color:#fff;background:var(--teal);padding:7px 11px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.score.mid{background:var(--f3)}
+
+/* ---------- Tables ---------- */
+.tw{overflow:auto;border:1px solid var(--glass-edge);border-radius:var(--r-md);background:var(--glass-strong);max-height:540px;box-shadow:var(--sh-md);
+  -webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--hair);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td{transition:background-color 120ms ease}
+th{position:sticky;top:0;z-index:1;font-size:11.5px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  background:rgba(244,248,249,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.id{font-family:var(--mono);font-size:13px;color:var(--teal-d);font-weight:600}
+table.wrap td{white-space:normal;vertical-align:top}table.wrap td:nth-child(-n+4){white-space:nowrap}table.wrap td:first-child{font-weight:600}
+
+.note{font-size:13px;color:var(--muted)}
+.info{background:rgba(214,236,238,.72);border:1px solid rgba(14,111,124,.12);border-radius:var(--r-sm);padding:10px 14px;margin:0 0 12px;font-size:14px}
+.warn{background:var(--brass-l);border-radius:var(--r-sm);padding:10px 14px;margin:0 0 16px;font-size:14px}
+.mono{font-family:var(--mono);font-size:13px;background:rgba(15,37,48,.05);border:1px solid var(--hair);border-radius:var(--r-sm);padding:10px 13px;
+  overflow-x:auto;white-space:nowrap;margin:4px 0 12px;color:var(--ink-2)}
+
+/* ---------- Recommendations ---------- */
+.rec{background:var(--glass-strong);border:1px solid var(--glass-edge);border-radius:var(--r-md);margin-bottom:10px;box-shadow:var(--sh-sm);
+  transition:box-shadow 200ms ease;animation:rise 420ms var(--ease-out) both;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.rec summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;grid-template-columns:230px 70px 1fr;gap:16px;align-items:center}
+.rec summary::-webkit-details-marker{display:none}
+.rec.top{border-color:rgba(14,111,124,.55);box-shadow:0 0 0 3px rgba(14,111,124,.12),var(--sh-md)}
+.rec .nm{font-weight:600;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.rec.top .nm::after{content:"Best match";font-size:11px;font-weight:650;letter-spacing:.03em;color:#fff;background:var(--teal);padding:3px 8px;border-radius:999px}
+.rec .sc{font:700 24px/1 var(--font-d);color:var(--teal-d);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bar{display:flex;height:12px;background:rgba(15,37,48,.07);border-radius:999px;overflow:hidden;animation:fill 700ms var(--ease-out) both}
+.bar i{display:block;height:100%}.bar i+i{box-shadow:inset 2px 0 0 rgba(255,255,255,.85)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--muted);margin:4px 0 2px}
+.legend s{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;text-decoration:none;vertical-align:-1px}
+.why{padding:4px 18px 16px;font-size:14px;border-top:1px solid var(--hair);margin:0 18px;padding:12px 0 14px}
+.why div{display:grid;grid-template-columns:110px 56px 1fr;gap:10px;padding:4px 0}
+.why span:nth-child(2){font-variant-numeric:tabular-nums;font-weight:600;color:var(--teal-d)}
+.tag{font-size:11px;font-weight:650;padding:3px 8px;border-radius:999px;background:var(--bad-l);color:var(--bad)}
+
+/* ---------- Lab ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{padding:5px 11px;border-radius:999px;font-size:13px;border:1px solid;font-variant-numeric:tabular-nums;animation:pop 260ms var(--ease-out) both}
+.chip.P{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.F{background:rgba(214,236,238,.9);border-color:#a9d3d8;color:var(--teal-d)}
+.chip.U{background:var(--brass-l);border-color:#e0c98f;color:#6d5114}
+.treewrap{overflow:auto;border:1px solid var(--hair);border-radius:var(--r-md);background:rgba(255,255,255,.9)}
+.treewrap svg circle{transition:r 160ms var(--ease-out)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+/* ---------- Toast: enters and leaves along the same path ---------- */
+#toast{position:fixed;left:50%;bottom:24px;z-index:50;max-width:420px;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:500;
+  color:#fff;background:rgba(15,37,48,.86);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:var(--sh-lg);border:1px solid rgba(255,255,255,.1);pointer-events:none;opacity:0;transform:translate(-50%,calc(100% + 28px));
+  transition:transform 340ms var(--ease-out),opacity 220ms ease}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:rgba(160,52,46,.92)}
+
+/* ---------- Views + motion ---------- */
+.view{display:none}.view.on{display:block;animation:viewIn 240ms var(--ease-out)}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@keyframes fill{from{clip-path:inset(0 100% 0 0 round 999px)}to{clip-path:inset(0 0 0 0 round 999px)}}
+.stat:nth-child(2),.recent-item:nth-child(2),.rec:nth-child(2){animation-delay:40ms}
+.stat:nth-child(3),.recent-item:nth-child(3),.rec:nth-child(3){animation-delay:80ms}
+.stat:nth-child(4),.recent-item:nth-child(4),.rec:nth-child(4){animation-delay:120ms}
+.stat:nth-child(5),.recent-item:nth-child(5),.rec:nth-child(5){animation-delay:160ms}
+.rec:nth-child(6){animation-delay:200ms}
+.rec:nth-child(2) .bar{animation-delay:80ms}.rec:nth-child(3) .bar{animation-delay:140ms}.rec:nth-child(4) .bar{animation-delay:200ms}
+.rec:nth-child(5) .bar{animation-delay:260ms}.rec:nth-child(6) .bar{animation-delay:320ms}
+
+/* ---------- CLO1 cards ---------- */
+.why-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.mini{background:var(--glass);border:1px solid var(--glass-edge);border-radius:var(--r-md);padding:16px 16px 14px;box-shadow:var(--sh-sm);
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);animation:rise 380ms var(--ease-out) both}
+.mini:nth-child(2){animation-delay:40ms}.mini:nth-child(3){animation-delay:80ms}.mini:nth-child(4){animation-delay:120ms}
+.mini i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 14px/1 var(--mono);font-style:normal;color:#fff;margin-bottom:10px;
+  background:linear-gradient(145deg,#2fb3c2,#0e6f7c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.mini b{display:block;font-weight:650;font-size:14.5px;letter-spacing:-.005em}
+.mini p{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+td.act{text-align:right}button.edit{color:var(--teal-d)}
+@media (hover:hover) and (pointer:fine){button.edit:hover{background:rgba(14,111,124,.09)}}
+
+/* ---------- CLO2 steps ---------- */
+.steps-panel>summary{font-weight:600}
+.steps{counter-reset:s;list-style:none;margin:14px 0 6px;padding:0;display:grid;gap:8px}
+.steps li{counter-increment:s;position:relative;padding:9px 12px 9px 46px;border-radius:var(--r-sm);background:rgba(255,255,255,.7);border:1px solid var(--hair);font-size:14px}
+.steps li::before{content:counter(s);position:absolute;left:11px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;
+  display:grid;place-items:center;font:700 12px/1 var(--font);color:#fff;background:var(--teal)}
+.steps em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--teal-d);margin-left:4px}
+.cx{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cx span{font-size:13px;padding:6px 11px;border-radius:999px;background:rgba(14,111,124,.08);color:var(--ink-2)}
+.cx b{color:var(--teal-d);font-family:var(--mono);font-size:12.5px}
+
+/* ---------- CLO4 node boxes ---------- */
+.ll{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px;padding:26px 14px 14px;border-radius:var(--r-md);background:rgba(255,255,255,.75);border:1px solid var(--hair);margin:4px 0 12px;min-height:76px}
+.node{position:relative;display:inline-flex;align-items:stretch;border-radius:11px;overflow:visible;box-shadow:var(--sh-sm);background:#fff;border:1px solid rgba(14,111,124,.35)}
+.node .val{padding:8px 12px;font:650 13.5px/1 var(--mono);color:var(--teal-d);display:flex;align-items:center}
+.node .ptr{padding:8px 8px;font:600 10.5px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--teal);display:flex;align-items:center}
+.node .ptr:first-child{border-radius:10px 0 0 10px}.node .ptr:last-child{border-radius:0 10px 10px 0}
+.node.new{animation:pop 300ms var(--ease-out) both;border-color:#3ddc97;box-shadow:0 0 0 3px rgba(61,220,151,.25),var(--sh-sm)}
+.node em{position:absolute;top:-19px;font:700 10px/1 var(--font);letter-spacing:.06em;font-style:normal;color:var(--brass)}
+.node .tag-h{left:2px}.node .tag-t{right:2px}.node .tag-h+.tag-t{right:2px}
+.link{color:var(--teal);font-weight:700;font-size:17px;padding:0 3px}
+.null{font:600 12px/1 var(--mono);color:var(--muted);padding:7px 9px;border-radius:9px;border:1px dashed var(--hair-2)}
+details.live{margin-top:6px}details.live>summary{cursor:pointer;color:var(--teal-d);font-weight:600;font-size:14px;margin-bottom:8px}
+
+/* ---------- CLO5 drawings ---------- */
+.treewrap.small{display:flex;justify-content:center;padding:6px 0}
+.treewrap.small svg{flex:none}
+.graphwrap{border:1px solid var(--hair);border-radius:var(--r-md);background:rgba(255,255,255,.85);padding:12px 14px;margin:4px 0 6px}
+.graphwrap:empty{display:none}
+.graphwrap svg{display:block;max-width:100%;height:auto;font-family:var(--font)}
+.graphwrap .gh{font:700 10.5px/1 var(--font);letter-spacing:.08em;fill:#7d939c}
+.chip.more{background:#fff;border-color:var(--hair-2);color:var(--muted)}
+
+/* ---------- Report ---------- */
+.measure{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.m-card{background:var(--glass-strong);border:1px solid var(--glass-edge);border-radius:var(--r-md);padding:16px;box-shadow:var(--sh-md);animation:rise 400ms var(--ease-out) both;
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+.m-card:nth-child(2){animation-delay:50ms}.m-card:nth-child(3){animation-delay:100ms}.m-card:nth-child(4){animation-delay:150ms}
+.m-t{display:block;font-weight:650;font-size:14px;margin-bottom:10px;letter-spacing:-.005em}
+.m-bar{display:grid;grid-template-columns:62px 1fr auto;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);margin:5px 0}
+.m-bar i{display:block;height:10px;border-radius:999px;background:var(--f1);animation:fill 700ms var(--ease-out) both}
+.m-bar i.alt{background:var(--brass)}
+.m-bar b{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink)}
+.m-big{font:700 30px/1.1 var(--font-d);letter-spacing:-.02em;color:var(--teal-d)}.m-big small{display:block;font:500 12.5px/1.3 var(--font);color:var(--muted);letter-spacing:0}
+.m-card>.m-row:has(.m-big){display:inline-block;margin-right:22px}
+.m-card small{display:block;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4}
+@media (max-width:1100px){.why-grid,.measure{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0ms!important;transition-duration:1ms!important}
+  #toast{transform:translate(-50%,0)}
+}
+@media (prefers-reduced-transparency:reduce){
+  aside{background:#0b262e}
+  .panel,.list,.tw,.rec,.mini,.m-card,#banner .warn{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+  #toast{background:#0f2530;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  .panel,.list,.tw,.rec{background:#fff;border-color:#5f7680}
+  .muted,.sub,.note,label{color:#2f4650}
+}
+@media (max-width:1100px){
+  liquid-glass.hero{height:268px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;align-content:center}
+  .stat:nth-child(4){border-left:0}
+}
+@media (max-width:860px){
+  body{display:block}
+  aside{position:sticky;top:0;width:auto;height:auto;margin:0;border-radius:0 0 18px 18px;padding:12px}
+  .brand{padding:2px 4px 10px}.side-foot,.nav-pill{display:none}
+  nav{flex-direction:row;overflow-x:auto;gap:4px}nav button{width:auto;white-space:nowrap}
+  nav button[aria-current=true]{background:var(--teal)}
+  main{padding:20px 16px 40px}
+  .rec summary{grid-template-columns:1fr 60px}.rec .bar{grid-column:1/-1}.cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-6 8 6v10"/><path d="M9.5 20v-5h5v5"/><path d="M3 20h18"/></svg></div>
+    <div><h1>Smart Space</h1><p>New uses for vacant commercial space in Dubai</p></div>
+  </div>
+  <nav id="nav" aria-label="Sections">
+    <span class="nav-pill" aria-hidden="true"></span>
+    <button data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span>Dashboard</span></button>
+    <button data-v="properties"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10"/><path d="M9 7h3M9 11h3M9 15h3M3 21h18"/></svg><span>Properties</span></button>
+    <button data-v="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search &amp; sort</span></button>
+    <button data-v="recommend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.7 4.6 1.6-4.6 1.6L12 16l-1.9-4.6L5.5 9.8l4.6-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Recommendations</span></button>
+    <button data-v="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Evaluation history</span></button>
+    <button data-v="lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.3"/><circle cx="6" cy="18.5" r="2.3"/><circle cx="18" cy="18.5" r="2.3"/><path d="M11 7.1 7 16.4M13 7.1l4 9.3"/></svg><span>Data structures lab</span></button>
+    <button data-v="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7l4.5 4.5v12.5H7z"/><path d="M14 3.5V8h4.5"/><path d="M10 17v-3M13 17v-5M16 17v-2"/></svg><span>Complexity report</span></button>
+  </nav>
+  <div class="side-foot"><b><span class="dot"></span>Running locally</b>Python + Flask · hand-built data structures</div>
+</aside>
+<main>
+<div id="banner"></div>
+
+<section class="view" id="v-dashboard">
+  <span class="eyebrow">Overview</span>
+  <h2>Dashboard</h2><p class="sub">A live summary computed from the stored property records and evaluation history.</p>
+  <div class="hero-wrap">
+    <liquid-glass class="hero" radius="26" frost="0.16" lens="convex" lens-strength="0.7" saturation="150">
+      <div class="stats" id="stats"></div>
+    </liquid-glass>
+  </div>
+  <h3>Recent evaluations</h3><div id="recent"></div>
+</section>
+
+<section class="view" id="v-properties">
+  <span class="eyebrow">CLO 1 · Records and structures</span>
+  <h2>Properties</h2><p class="sub">Every record is held in a Python list, a singly linked list and a BST at the same time. Adding, editing or deleting here updates all three and the JSON file in one step.</p>
+  <div class="why-grid">
+    <div class="mini"><i>[ ]</i><b>Python list (array)</b><p>Keeps every record in order. Index access is O(1) and it is easy to loop over, so search and sort run on it.</p></div>
+    <div class="mini"><i>→</i><b>Singly linked list</b><p>Holds the active vacant records. A tail pointer makes adding at the end O(1); deleting walks the list, O(n).</p></div>
+    <div class="mini"><i>⋔</i><b>Binary search tree</b><p>Keyed by the ID number, so any unit is found in about log₂ n steps (8 levels for 152 units) instead of n.</p></div>
+    <div class="mini"><i>{ }</i><b>JSON file</b><p>Saves the records to disk, so nothing is lost when the app restarts. History is saved as snapshots.</p></div>
+  </div>
+  <details class="panel" id="a-panel"><summary><span id="a-title">Add a property</span></summary><div class="row" style="margin-top:14px">
+    <label>ID<input id="a-id" placeholder="SR303" size="8"></label><label>Name<input id="a-name" size="22"></label>
+    <label>Location<input id="a-loc" size="18"></label><label>Type<input id="a-type" value="Office" size="10"></label>
+    <label>Area (sq ft)<input id="a-area" type="number" min="1" style="width:110px"></label>
+    <label>Owner ask (AED/month)<input id="a-ask" type="number" min="1" style="width:140px"></label>
+    <label>Available (months)<input id="a-mon" type="number" min="1" value="3" style="width:100px"></label></div>
+    <div class="row" id="a-fac"></div>
+    <div class="row" style="margin:0"><button class="btn" id="a-save">Add property</button><button class="btn alt" id="a-cancel" hidden>Cancel</button></div></details>
+  <div id="p-table"></div>
+</section>
+
+<section class="view" id="v-search">
+  <span class="eyebrow">CLO 3 · Searching and sorting</span>
+  <h2>Search &amp; sort</h2><p class="sub">Choose the algorithm and see how many comparisons it really made. The counts come from the loops themselves.</p>
+  <div class="panel"><div class="row">
+    <label>Search for<input id="s-q" placeholder="e.g. Business Bay or SR150" size="24"></label>
+    <label>Method<select id="s-method"><option value="linear">Linear search</option><option value="binary">Binary search (by ID)</option></select></label>
+    <label>Field (linear)<select id="s-field"><option value="name">Name (title)</option><option value="location">Location</option><option value="type">Type</option><option value="id">ID</option></select></label>
+    <label>Sort by<select id="s-sort"><option value="">No sorting</option><option value="id">ID</option><option value="name">Name (title)</option><option value="ask">Owner ask</option><option value="area">Area</option><option value="availability">Availability (months)</option><option value="location">Location</option></select></label>
+    <label>Sort method<select id="s-algo"><option value="insertion">Insertion sort</option><option value="bubble">Bubble sort</option></select></label>
+    <label class="chk"><input type="checkbox" id="s-rev">High to low</label>
+    <button class="btn" id="s-go">Run</button></div>
+    <div id="s-info"></div>
+    <p class="note" style="margin:4px 0 0">The property data has no year field, so the numeric sorts (owner ask, area, months) play the role that "year" plays in the library example.</p></div>
+  <div id="s-table"></div>
+  <h3>How the four algorithms compare</h3>
+  <div class="tw"><table><tr><th>Algorithm</th><th>Best case</th><th>Worst case</th><th>Extra space</th><th>Needs sorted data</th></tr>
+  <tr><td>Linear search</td><td>O(1)</td><td>O(n)</td><td>O(1)</td><td>No</td></tr>
+  <tr><td>Binary search</td><td>O(1)</td><td>O(log n)</td><td>O(1)</td><td>Yes</td></tr>
+  <tr><td>Bubble sort</td><td>O(n)</td><td>O(n²)</td><td>O(1)</td><td>No</td></tr>
+  <tr><td>Insertion sort</td><td>O(n)</td><td>O(n²)</td><td>O(1)</td><td>No</td></tr></table></div>
+</section>
+
+<section class="view" id="v-recommend">
+  <span class="eyebrow">CLO 2 · Recommendation algorithm</span>
+  <h2>Recommendations</h2><p class="sub">Each use is scored out of 100 from five weighted factors. The scoring rules are prototype assumptions, and a high score is not a planning or licensing approval.</p>
+  <div class="panel"><div class="row">
+    <label>Property ID<input id="r-id" placeholder="SR237" size="10"></label>
+    <label>Tenant budget (AED/month, optional)<input id="r-bud" type="number" min="0" style="width:210px"></label>
+    <button class="btn" id="r-go">Analyse space</button></div><div id="r-head"></div></div>
+  <div id="r-out"></div>
+  <details class="panel steps-panel"><summary>How the score is computed (algorithm steps and complexity)</summary>
+    <ol class="steps">
+      <li><b>Find the property</b> by its ID in the BST. <em>O(log n)</em></li>
+      <li><b>Classify the location</b> into a zone: business, retail, tech, creative or general.</li>
+      <li><b>Score 5 factors</b> from 0 to 100 for each of the 6 uses: area, location, budget, facilities, availability.</li>
+      <li><b>Apply the budget rule:</b> if the tenant budget is below the owner's ask, the budget factor is 0 and the use is flagged over budget.</li>
+      <li><b>Weighted sum:</b> 30% area + 25% location + 20% budget + 15% facilities + 10% availability.</li>
+      <li><b>Rank</b> the 6 results with our own insertion sort, best first, and save a snapshot to the history list.</li>
+    </ol>
+    <div class="cx"><span>Time <b>O(U²)</b> with U = 6 uses</span><span>Space <b>O(U)</b></span><span>Ranking <b>insertion sort</b>, no sorted()</span></div>
+  </details>
+</section>
+
+<section class="view" id="v-history">
+  <span class="eyebrow">CLO 4 · Doubly linked list</span>
+  <h2>Evaluation history</h2><p class="sub">A doubly linked list: step back and forward through past evaluations. Records are snapshots, so they stay even after a property is deleted.</p>
+  <div class="row"><button class="btn alt" id="h-prev">← Previous</button><button class="btn alt" id="h-next">Next →</button></div>
+  <div id="h-out"></div>
+</section>
+
+<section class="view" id="v-lab">
+  <span class="eyebrow">CLO 4 and CLO 5</span>
+  <h2>Data structures lab</h2><p class="sub">Each control below calls the hand-written Python implementation. The playgrounds use their own small copies, so the saved data never changes.</p>
+
+  <div class="panel"><h3 style="margin-top:0">Linked lists: insert and delete nodes</h3>
+    <div class="row"><label>Value<input id="ll-val" placeholder="SR500" size="9"></label>
+      <label>List<select id="ll-kind"><option value="singly">Singly linked</option><option value="doubly">Doubly linked</option></select></label>
+      <button class="btn" id="ll-front">Insert at front</button><button class="btn" id="ll-end">Insert at end</button>
+      <button class="btn alt" id="ll-del">Delete value</button><button class="btn alt" id="ll-reset">Reset</button></div>
+    <div id="ll-msg"></div>
+    <p class="note">Singly linked list: one pointer per node</p><div class="ll" id="ll-singly"></div>
+    <p class="note">Doubly linked list: two pointers per node (prev and next)</p><div class="ll" id="ll-doubly"></div>
+    <details class="live"><summary>The live lists inside the app</summary><div id="l-out"></div></details>
+  </div>
+
+  <div class="panel"><h3 style="margin-top:0">Binary search tree: insert, search and delete</h3>
+    <div class="row"><label>Property ID<input id="bt-id" placeholder="SR135" size="9"></label>
+      <button class="btn" id="bt-ins">Insert</button><button class="btn alt" id="bt-find">Search</button>
+      <button class="btn alt" id="bt-del">Delete</button><button class="btn alt" id="bt-reset">Reset</button></div>
+    <div id="bt-msg"></div><div class="treewrap small" id="bt-svg"></div>
+    <p class="note" id="bt-inorder"></p>
+  </div>
+
+  <div class="panel"><h3 style="margin-top:0">The real tree: all properties, keyed by ID number</h3>
+    <div class="row"><label>Property ID<input id="t-id" placeholder="SR160" size="10"></label>
+    <button class="btn" id="t-search">Search tree</button><button class="btn alt" id="t-bal">Rebuild balanced</button><button class="btn alt" id="t-deg">Rebuild in ID order</button></div>
+    <div id="t-info"></div><div class="treewrap" id="t-svg"></div></div>
+
+  <div class="panel"><h3 style="margin-top:0">Relationship graph: BFS and DFS</h3>
+    <div class="row"><label>Start from<input id="g-id" placeholder="SR237" size="10"></label>
+    <button class="btn" id="g-bfs">Run BFS</button><button class="btn alt" id="g-dfs">Run DFS</button></div>
+    <div id="g-svg" class="graphwrap"></div>
+    <div id="g-out"></div></div>
+</section>
+
+<section class="view" id="v-report">
+  <span class="eyebrow">Report</span>
+  <h2>Complexity analysis</h2><p class="sub">Measured live on the current data, then the time and space cost of every main operation.</p>
+  <div class="measure" id="c-live"></div>
+  <h3>Operations</h3>
+  <div class="tw"><table class="wrap">
+    <tr><th>Operation</th><th>Structure / algorithm</th><th>Time</th><th>Extra space</th><th>Why</th></tr>
+    <tr><td>Add property</td><td>List + linked list + BST</td><td>O(log n) average</td><td>O(1)</td><td>List append and tail insert are O(1); BST duplicate check and insert are O(log n). Saving JSON adds O(n).</td></tr>
+    <tr><td>Delete property</td><td>List + linked list + BST</td><td>O(n)</td><td>O(1)</td><td>Finding the node in the list and the linked list is a walk; the BST part is O(log n).</td></tr>
+    <tr><td>Find by ID</td><td>BST</td><td>O(log n) avg, O(n) worst</td><td>O(1)</td><td>Each comparison discards half the tree when it is balanced.</td></tr>
+    <tr><td>Find by ID</td><td>Binary search</td><td>O(log n)</td><td>O(1)</td><td>Needs the list sorted by ID number (SR99 before SR101).</td></tr>
+    <tr><td>Find by name / location</td><td>Linear search</td><td>O(n)</td><td>O(k)</td><td>Checks every record and collects all k matches.</td></tr>
+    <tr><td>Sort records</td><td>Bubble / insertion</td><td>O(n²) worst, O(n) best</td><td>O(n)</td><td>The copy we sort costs O(n); the sorting itself is in place.</td></tr>
+    <tr><td>Recommend uses</td><td>Weighted scoring + insertion sort</td><td>O(U²), U = 6</td><td>O(U)</td><td>5 fixed factors per use, then a small insertion sort.</td></tr>
+    <tr><td>History previous / next</td><td>Doubly linked list</td><td>O(1)</td><td>O(1)</td><td>Follow the prev or next pointer.</td></tr>
+    <tr><td>BFS / DFS</td><td>Adjacency list + linked queue / stack</td><td>O(V + E)</td><td>O(V)</td><td>Each vertex and edge is handled once; the linked queue makes dequeue O(1).</td></tr>
+  </table></div>
+  <p class="note" style="margin-top:12px">Storage is O(n) for each record structure and O(V + E) for the graph. Owner ask, availability and most facilities are simulated from the Dubai Land Department sales data, and the scoring weights are prototype assumptions.</p>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s), esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:0});
+const FAC=["parking","electricity","internet","washroom","lighting"];
+async function api(url,opt){const r=await fetch(url,opt),j=await r.json();if(!r.ok)throw new Error(j.error||"Request failed");return j}
+function toast(m,err){const t=$("#toast");t.textContent=m;t.className=(err?"err ":"")+"show";clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("show"),3600)}
+const guard=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.message,true)}};
+const post=(u,b,m="POST")=>api(u,{method:m,headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+
+/* ---------------- Properties (CLO1) ---------------- */
+function table(items,manage){
+  if(!items.length)return '<p class="info">No properties match. Try a different search.</p>';
+  return `<div class="tw"><table><tr><th>ID</th><th>Name</th><th>Location</th><th>Type</th><th class="n">Area (sq ft)</th><th class="n">Owner ask (AED/mo)</th><th class="n">Available (mo)</th><th>Facilities</th>${manage?"<th></th>":""}</tr>`+
+  items.map(p=>`<tr><td class="id">${esc(p.property_id)}</td><td>${esc(p.name)}</td><td>${esc(p.location)}</td><td>${esc(p.property_type)}</td><td class="n">${fmt(p.area_sqft)}</td><td class="n">${fmt(p.owner_ask)}</td><td class="n">${p.availability_months}</td><td>${FAC.filter(f=>p.facilities[f]).join(", ")||"none"}</td>${manage?`<td class="act"><button class="del edit" data-edit="${p.property_id}">Edit</button><button class="del" data-id="${p.property_id}">Delete</button></td>`:""}</tr>`).join("")+"</table></div>";
+}
+let propCache=[],editing=null;
+function resetForm(){editing=null;$("#a-title").textContent="Add a property";$("#a-save").textContent="Add property";$("#a-cancel").hidden=true;
+  $("#a-id").readOnly=false;["#a-id","#a-name","#a-loc","#a-area","#a-ask"].forEach(s=>$(s).value="");$("#a-type").value="Office";$("#a-mon").value=3;
+  document.querySelectorAll("#a-fac input").forEach(c=>c.checked=false)}
+function startEdit(id){const p=propCache.find(x=>x.property_id===id);if(!p)return;editing=id;
+  $("#a-id").value=p.property_id;$("#a-id").readOnly=true;$("#a-name").value=p.name;$("#a-loc").value=p.location;$("#a-type").value=p.property_type;
+  $("#a-area").value=p.area_sqft;$("#a-ask").value=p.owner_ask;$("#a-mon").value=p.availability_months;
+  document.querySelectorAll("#a-fac input").forEach(c=>c.checked=!!p.facilities[c.value]);
+  $("#a-title").textContent=`Edit ${id}`;$("#a-save").textContent="Save changes";$("#a-cancel").hidden=false;$("#a-panel").open=true;
+  $("#a-panel").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})}
+
+/* ---------------- Drawing helpers ---------------- */
+function drawList(vals,doubly,changed){
+  if(!vals.length)return '<span class="null">HEAD → NULL (empty list)</span>';
+  const link=doubly?'<span class="link">⇄</span>':'<span class="link">→</span>';
+  return (doubly?'<span class="null">NULL</span>'+link:"")+vals.map((v,i)=>`<div class="node${v===changed?" new":""}">${i===0?'<em class="tag-h">HEAD</em>':""}${i===vals.length-1?'<em class="tag-t">TAIL</em>':""}${doubly?'<span class="ptr">prev</span>':""}<span class="val">${esc(v)}</span><span class="ptr">next</span></div>`).join(link)+link+'<span class="null">NULL</span>';
+}
+function treeSvg(d,opt){
+  const gap=opt.gap,lv=opt.lv,r=opt.r,rank={};d.order.forEach((k,i)=>rank[k]=i);const pos={};
+  d.nodes.forEach(n=>pos[n.key]={x:rank[n.key]*gap+opt.pad,y:n.depth*lv+opt.pad});
+  const hot=new Set(d.path||[]),W=Math.max(d.order.length*gap+opt.pad*2-gap,200),H=Math.max(...d.nodes.map(n=>pos[n.key].y),0)+opt.pad;
+  let s=`<svg width="${W}" height="${H}" role="img" aria-label="Binary search tree">`;
+  d.nodes.forEach(n=>{if(n.parent!=null){const a=pos[n.parent],b=pos[n.key],h=hot.has(n.key)&&hot.has(n.parent);
+    s+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${h?"#b8862b":"#c3d0d5"}" stroke-width="${h?3:1.5}" stroke-linecap="round"/>`}});
+  d.nodes.forEach(n=>{const p=pos[n.key],h=hot.has(n.key),c=n.key===d.changed;
+    s+=`<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${h?"#b8862b":"#0e6f7c"}" stroke="${c?"#3ddc97":"#fff"}" stroke-width="${c?4:2}"><title>SR${n.key}</title></circle>${opt.labels?`<text x="${p.x}" y="${p.y+4}" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">${n.key}</text>`:""}</g>`});
+  return s+"</svg>";
+}
+const KIND={P:"Property",F:"Facility",U:"Use"};
+function graphSvg(sub,start){
+  const cols={F:[],P:[],U:[]};sub.nodes.forEach(n=>cols[n.id[0]].push(n));
+  const W=900,rowH=58,rows=Math.max(cols.F.length,cols.P.length,cols.U.length,1),H=rows*rowH+40,X={F:150,P:450,U:750},pos={};
+  for(const k of ["F","P","U"]){const list=cols[k],off=(H-list.length*rowH)/2+rowH/2;list.forEach((n,i)=>pos[n.id]={x:X[k],y:off+i*rowH,n})}
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Graph neighbourhood of ${esc(start)}">`;
+  s+=`<text x="150" y="16" text-anchor="middle" class="gh">FACILITIES</text><text x="450" y="16" text-anchor="middle" class="gh">PROPERTIES</text><text x="750" y="16" text-anchor="middle" class="gh">USES (score ≥ 70)</text>`;
+  sub.edges.forEach(([a,b])=>{const p=pos[a],q=pos[b];if(!p||!q)return;const fromStart=a===start||b===start;
+    const mx=(p.x+q.x)/2;s+=`<path d="M${p.x} ${p.y} C${mx} ${p.y},${mx} ${q.y},${q.x} ${q.y}" fill="none" stroke="${fromStart?"#0e6f7c":"#b9c8ce"}" stroke-opacity="${fromStart?.75:.6}" stroke-width="${fromStart?2:1.2}"/>`});
+  Object.values(pos).forEach(({x,y,n})=>{const label=n.id.slice(2),k=n.id[0],w=Math.max(84,label.length*7.4+30),isStart=n.id===start;
+    const fill=k==="P"?(isStart?"#0a4f59":"#0e6f7c"):k==="F"?"#e3f2f4":"#f6ecd6",tc=k==="P"?"#fff":(k==="F"?"#0a4f59":"#6d5114"),st=k==="P"?"none":(k==="F"?"#a9d3d8":"#e0c98f");
+    s+=`<g><rect x="${x-w/2}" y="${y-16}" width="${w}" height="32" rx="16" fill="${fill}" stroke="${st}"${isStart?' style="filter:drop-shadow(0 4px 10px rgba(10,79,89,.35))"':""}/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${tc}">${esc(label)}</text>`;
+    if(n.visit!=null)s+=`<circle cx="${x+w/2-2}" cy="${y-14}" r="10" fill="#b8862b" stroke="#fff" stroke-width="2"/><text x="${x+w/2-2}" y="${y-10}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${n.visit}</text>`;
+    s+="</g>"});
+  return s+"</svg>";
+}
+
+/* ---------------- Loaders per view ---------------- */
+const loaders={
+ async dashboard(){const d=await api("/api/state"),s=d.stats;
+  $("#stats").innerHTML=[[s.total,"properties registered"],[s.vacant,"vacant"],[s.properties_evaluated,"properties evaluated"],[s.top_use||"none yet","most recommended use",1],[s.tree_height,"BST levels"]].map(([a,b,w])=>`<div class="stat"><b class="${w?"word":""}" title="${esc(a)}">${esc(a)}</b><span>${b}</span></div>`).join("");
+  $("#recent").innerHTML=d.recent.length?'<div class="list">'+d.recent.map(r=>`<div class="recent-item"><span class="pid">${esc(r.property_id)}</span><span class="t"><b>${esc(r.property_name)}</b> is best suited to <b>${esc(r.best_use)}</b><small>${esc(r.timestamp)}${r.tenant_budget?` · tenant budget AED ${fmt(r.tenant_budget)}`:""}</small></span><span class="score${r.score<85?" mid":""}">${r.score}%</span></div>`).join("")+"</div>":'<p class="info">No evaluations yet. Open Recommendations and analyse a space.</p>';
+  $("#banner").innerHTML=d.synthetic?'<div class="warn"><span><b>Sample data.</b> These are fictional units. Load the Dubai Land Department dataset to use real locations, areas and prices.</span></div>':`<div class="warn"><span><b>Data:</b> ${esc(s.data_source)}. Simulated fields: ${esc(d.simulated.join("; "))}.</span></div>`},
+ async properties(){const d=await api("/api/properties");propCache=d.items;$("#p-table").innerHTML=table(d.items,true)},
+ async search(){},
+ async recommend(){},
+ async history(){const d=await api("/api/history/current");drawHistory(d)},
+ async lab(){const l=await api("/api/lists"),h=await api("/api/history/current");
+  $("#l-out").innerHTML=`<p class="note">Singly linked list of active properties (${l.count} nodes, one pointer each):</p><div class="mono">${esc(l.singly)}</div><p class="note">Doubly linked list of evaluations (pointers in both directions):</p><div class="mono">Forward: ${esc(h.forward)}</div><div class="mono">Backward: ${esc(h.backward)}</div>`;
+  drawLab(await api("/api/lab/list"));drawBst(await api("/api/lab/tree"));await tree("")},
+ async report(){const c=await api("/api/complexity");
+  const card=(t,a,b,note)=>`<div class="m-card"><span class="m-t">${t}</span><div class="m-row">${a}</div><div class="m-row">${b}</div><small>${note}</small></div>`;
+  const bar=(label,v,max,cls)=>`<div class="m-bar"><span>${label}</span><i class="${cls||""}" style="width:${Math.max(2,v/max*100)}%"></i><b>${fmt(v)}</b></div>`;
+  $("#c-live").innerHTML=
+   card(`Find ${esc(c.target)} in ${c.n} records`,bar("Linear",c.linear,c.linear),bar("Binary",c.binary,c.linear,"alt")+bar("BST",c.bst,c.linear,"alt"),"comparisons; binary search and the BST need about log₂ n")+
+   card(`Sort ${c.n} records by owner ask`,bar("Bubble",c.bubble[0],c.bubble[0]),bar("Insertion",c.insertion[0],c.bubble[0],"alt"),`comparisons; both make ${fmt(c.bubble[1])} moves`)+
+   card("BST height",bar("Balanced",c.height_balanced,c.height_worst,"alt"),bar("ID order",c.height_worst,c.height_worst),"levels; inserting sorted IDs builds a list-shaped tree")+
+   card("Relationship graph",`<div class="m-big">${fmt(c.vertices)}<small>vertices</small></div>`,`<div class="m-big">${fmt(c.edges)}<small>edges</small></div>`,"BFS and DFS each visit them in O(V + E)")}
+};
+function drawHistory(d){
+  $("#h-out").innerHTML=d.record?`<div class="panel"><p class="note" style="margin:0 0 4px">Record ${d.position} of ${d.total}</p><h3 style="margin:0">${esc(d.record.property_id)} ${esc(d.record.property_name)}</h3><p style="margin:6px 0 0">Best use: <b>${esc(d.record.best_use)}</b> (${d.record.score}%)${d.record.tenant_budget?` with a tenant budget of AED ${fmt(d.record.tenant_budget)}`:""}<br><span class="note">${esc(d.record.timestamp)}</span></p></div><p class="note">Forward</p><div class="mono">${esc(d.forward)}</div><p class="note">Backward</p><div class="mono">${esc(d.backward)}</div>`:'<p class="info">No evaluations yet. Analyse a space on the Recommendations page first.</p>'}
+function drawLab(d){
+  $("#ll-msg").innerHTML=`<p class="info">${esc(d.message)}</p>`;
+  $("#ll-singly").innerHTML=drawList(d.singly,false,d.changed);
+  $("#ll-doubly").innerHTML=drawList(d.doubly,true,d.changed)+`<div class="note" style="flex-basis:100%;margin-top:6px">Backward (using prev): ${esc(["NULL",...d.doubly_back,"NULL"].join(" ⇄ "))}</div>`}
+function drawBst(d){
+  $("#bt-msg").innerHTML=`<p class="info">${esc(d.message)} ${d.size} nodes, ${d.height} levels.</p>`;
+  $("#bt-svg").innerHTML=treeSvg(d,{gap:58,lv:62,r:19,pad:34,labels:true});
+  $("#bt-inorder").textContent="In-order traversal (always sorted): "+d.order.map(k=>"SR"+k).join(", ")}
+async function tree(q,rebuild){
+  const d=await api(`/api/tree?id=${encodeURIComponent(q)}${rebuild?"&rebuild="+rebuild:""}`);
+  $("#t-svg").innerHTML=treeSvg(d,{gap:20,lv:38,r:8,pad:24,labels:false});
+  $("#t-info").innerHTML=`<p class="info">${d.size} nodes, ${d.height} levels. ${q?(d.found?`Found <b>SR${esc(q.replace(/\D/g,""))}</b> (${esc(d.found)}) after ${d.path.length} comparisons: ${d.path.map(k=>"SR"+k).join(" → ")}`:`Not found after ${d.path.length} comparisons.`):"Search an ID to highlight the path taken. Scroll sideways to see the whole tree."}</p>`;
+  const w=$("#t-svg"),last=[...w.querySelectorAll('circle[fill="#b8862b"]')].pop();   // scroll the found node into view
+  if(last)w.scrollLeft=Math.max(0,last.cx.baseVal.value-w.clientWidth/2)}
+
+/* ---------------- Navigation: one sliding pill ---------------- */
+function movePill(btn,instant){const pill=$(".nav-pill");if(!pill||!btn||getComputedStyle(pill).display==="none")return;
+  if(instant)pill.style.transition="none";pill.style.transform=`translateY(${btn.offsetTop}px)`;pill.style.height=btn.offsetHeight+"px";
+  if(instant){pill.getBoundingClientRect();pill.style.transition="";pill.classList.add("ready")}}
+let currentView="dashboard";
+function show(v){currentView=v;document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
+  let active;document.querySelectorAll("#nav button").forEach(b=>{const on=b.dataset.v===v;b.setAttribute("aria-current",on);if(on)active=b});
+  movePill(active,!$(".nav-pill").classList.contains("ready"));guard(loaders[v])()}
+$("#nav").onclick=e=>{const b=e.target.closest("button[data-v]");if(b)show(b.dataset.v)};
+addEventListener("resize",()=>movePill($(`#nav button[data-v="${currentView}"]`),true));
+
+/* ---------------- Events ---------------- */
+$("#a-fac").innerHTML=FAC.map(f=>`<label class="chk"><input type="checkbox" value="${f}">${f}</label>`).join("");
+$("#a-save").onclick=guard(async()=>{const fac={};document.querySelectorAll("#a-fac input").forEach(c=>fac[c.value]=c.checked);
+  const body={property_id:$("#a-id").value,name:$("#a-name").value,location:$("#a-loc").value,property_type:$("#a-type").value,area_sqft:$("#a-area").value,owner_ask:$("#a-ask").value,availability_months:$("#a-mon").value,facilities:fac};
+  if(editing){await post("/api/properties/"+editing,body,"PUT");toast(`${editing} updated in the list, linked list and BST`)}
+  else{await post("/api/properties",body);toast("Property added to the list, linked list and BST")}
+  resetForm();loaders.properties()});
+$("#a-cancel").onclick=()=>resetForm();
+$("#p-table").onclick=guard(async e=>{const ed=e.target.dataset.edit;if(ed){startEdit(ed);return}
+  const id=e.target.dataset.id;if(id&&confirm(`Delete ${id}? Its evaluation history is kept.`)){await api("/api/properties/"+id,{method:"DELETE"});toast(`${id} deleted from every structure`);if(editing===id)resetForm();loaders.properties()}});
+$("#s-go").onclick=guard(async()=>{const p=new URLSearchParams({q:$("#s-q").value,method:$("#s-method").value,field:$("#s-field").value,sort:$("#s-sort").value,algo:$("#s-algo").value,reverse:$("#s-rev").checked?1:0});
+  const d=await api("/api/properties?"+p);let info="";
+  if(d.search)info+=`<p class="info"><b>${d.search.method==="binary"?"Binary":"Linear"} search:</b> ${d.search.found} found in ${d.search.comparisons} comparisons (of ${d.total} records).${d.search.method==="binary"?" Binary search halves the range each step, so it needs about log₂ n comparisons.":" Linear search checks records one by one."}</p>`;
+  if(d.sort)info+=`<p class="info"><b>${d.sort.algo==="bubble"?"Bubble":"Insertion"} sort:</b> ${d.sort.comparisons} comparisons and ${d.sort.operations} ${d.sort.algo==="bubble"?"swaps":"shifts"} on ${d.items.length} records.</p>`;
+  $("#s-info").innerHTML=info;$("#s-table").innerHTML=table(d.items,false)});
+const COLS=[["area","Area",30],["location","Location",25],["budget","Budget",20],["facilities","Facilities",15],["availability","Availability",10]];
+$("#r-go").onclick=guard(async()=>{const d=await post("/api/evaluate",{id:$("#r-id").value,budget:$("#r-bud").value}),p=d.property;
+  $("#r-head").innerHTML=`<p class="info" style="margin-top:4px"><b>${esc(p.property_id)} ${esc(p.name)}</b>: ${esc(p.location)}, ${fmt(p.area_sqft)} sq ft, owner ask AED ${fmt(p.owner_ask)}/month, available ${p.availability_months} months.</p><div class="legend">${COLS.map((c,i)=>`<span><s style="background:var(--f${i+1})"></s>${c[1]} (up to ${c[2]} points)</span>`).join("")}</div>`;
+  $("#r-out").innerHTML=d.results.map((r,i)=>`<details class="rec ${i?"":"top"}" ${i?"":"open"}><summary><span class="nm">${esc(r.use)}${r.affordable?"":'<span class="tag">over budget</span>'}</span><span class="sc">${r.score}</span><span class="bar" title="Segments show points earned from each factor">${COLS.map((c,j)=>`<i style="width:${r.factors[c[0]].score*c[2]/100}%;background:var(--f${j+1})"></i>`).join("")}</span></summary>
+  <div class="why">${COLS.map(c=>{const f=r.factors[c[0]];return `<div><b>${c[1]}</b><span>${f.score}</span><span>${esc(f.note)}</span></div>`}).join("")}</div></details>`).join("")});
+$("#h-prev").onclick=guard(async()=>drawHistory(await api("/api/history/prev")));
+$("#h-next").onclick=guard(async()=>drawHistory(await api("/api/history/next")));
+const llOp=op=>guard(async()=>{drawLab(await post("/api/lab/list",{list:$("#ll-kind").value,op,value:$("#ll-val").value}))});
+$("#ll-front").onclick=llOp("front");$("#ll-end").onclick=llOp("end");$("#ll-del").onclick=llOp("delete");$("#ll-reset").onclick=llOp("reset");
+const btOp=op=>guard(async()=>{drawBst(await post("/api/lab/tree",{op,id:$("#bt-id").value}))});
+$("#bt-ins").onclick=btOp("insert");$("#bt-find").onclick=btOp("search");$("#bt-del").onclick=btOp("delete");$("#bt-reset").onclick=btOp("reset");
+$("#t-search").onclick=guard(()=>tree($("#t-id").value));
+$("#t-bal").onclick=guard(()=>tree("","balanced"));$("#t-deg").onclick=guard(()=>tree("","ordered"));
+async function graph(algo){const d=await api(`/api/graph?id=${encodeURIComponent($("#g-id").value)}&algo=${algo}`),start=d.sub.nodes[0].id,MAXC=40;
+  $("#g-svg").innerHTML=graphSvg(d.sub,start)+`<p class="note" style="margin:6px 0 0">Gold numbers show when ${algo.toUpperCase()} visits each node shown here, out of all ${d.vertices} vertices.</p>`;
+  $("#g-out").innerHTML=`<p class="info" style="margin-top:12px">Graph: ${d.vertices} vertices, ${d.edges} edges. <b>${algo.toUpperCase()}</b> visit order (${algo==="bfs"?"level by level; the number in brackets is the distance from the start":"follows one path deep before backtracking"}):</p><div class="chips">${d.order.slice(0,MAXC).map((o,i)=>{const v=Array.isArray(o)?o[0]:o;return `<span class="chip ${v[0]}">${i+1}. ${esc(v.slice(2))}${Array.isArray(o)&&o[1]!=null?" ("+o[1]+")":""}</span>`}).join("")}${d.order.length>MAXC?`<span class="chip more">+${d.order.length-MAXC} more</span>`:""}</div>
+  <p class="note" style="margin-top:12px">Properties sharing the most compatible uses: ${d.related.map(r=>`${r[0]} (${r[1]})`).join(", ")||"none"}. Teal chips are properties, blue chips facilities and gold chips uses.</p>`}
+$("#g-bfs").onclick=guard(()=>graph("bfs"));$("#g-dfs").onclick=guard(()=>graph("dfs"));
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.tagName!=="INPUT")return;const map={"r-id":"#r-go","r-bud":"#r-go","s-q":"#s-go","t-id":"#t-search","g-id":"#g-bfs","bt-id":"#bt-ins","ll-val":"#ll-end"};const b=map[e.target.id];if(b)$(b).click()});
+show("dashboard");
+</script>
+</body>
+</html>

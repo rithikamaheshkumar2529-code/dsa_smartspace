@@ -1,0 +1,74 @@
+[
+  {
+    "property_id": "SR237",
+    "property_name": "Vision Tower - 1",
+    "best_use": "Co-working hub",
+    "score": 96.27,
+    "tenant_budget": null,
+    "timestamp": "2026-11-29 16:29:00"
+  },
+  {
+    "property_id": "SR301",
+    "property_name": "azizi Tulip",
+    "best_use": "Training centre",
+    "score": 87.5,
+    "tenant_budget": null,
+    "timestamp": "2026-11-29 16:31:29"
+  },
+  {
+    "property_id": "SR301",
+    "property_name": "azizi Tulip",
+    "best_use": "Training centre",
+    "score": 80.0,
+    "tenant_budget": 20000.0,
+    "timestamp": "2026-11-29 16:31:44"
+  },
+  {
+    "property_id": "SR196",
+    "property_name": "Silver Tower",
+    "best_use": "Pop-up retail store",
+    "score": 100.0,
+    "tenant_budget": 20000.0,
+    "timestamp": "2026-11-29 16:32:08"
+  },
+  {
+    "property_id": "SR109",
+    "property_name": "Iris Bay",
+    "best_use": "Co-working hub",
+    "score": 80.0,
+    "tenant_budget": 20000.0,
+    "timestamp": "2026-11-29 17:45:15"
+  },
+  {
+    "property_id": "SR109",
+    "property_name": "Iris Bay",
+    "best_use": "Co-working hub",
+    "score": 80.0,
+    "tenant_budget": 20000.0,
+    "timestamp": "2026-11-29 17:45:17"
+  },
+  {
+    "property_id": "SR109",
+    "property_name": "Iris Bay",
+    "best_use": "Co-working hub",
+    "score": 100.0,
+    "tenant_budget": 30000.0,
+    "timestamp": "2026-11-29 17:45:32"
+  },
+  {
+    "property_id": "SR117",
+    "property_name": "Court",
+    "best_use": "Pop-up retail store",
+    "score": 80.0,
+    "tenant_budget": 2000.0,
+    "timestamp": "2026-12-01 10:54:09"
+  },
+  {
+    "property_id": "SR503",
+    "property_name": "SIUBLDG",
+    "best_use": "Training centre",
+    "score": 70.0,
+    "tenant_budget": 15000.0,
+    "timestamp": "2026-12-07 12:59:03"
+  }
+]

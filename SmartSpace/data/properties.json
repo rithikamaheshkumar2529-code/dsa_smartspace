@@ -1,0 +1,2940 @@
+{
+  "meta": {
+    "source": "Dubai Land Department transactions via Hugging Face viewit-ai/full-dubai-pulse",
+    "synthetic": false,
+    "simulated_fields": [
+      "owner_ask (7% gross-yield estimate)",
+      "availability_months",
+      "facilities except parking",
+      "status"
+    ]
+  },
+  "properties": [
+    {
+      "property_id": "SR101",
+      "name": "Al Manara",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 3350.6,
+      "owner_ask": 28000.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR102",
+      "name": "Indigo Icon",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1042.8,
+      "owner_ask": 7000.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Marina Mall Metro Station",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR103",
+      "name": "Silver Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1148.5,
+      "owner_ask": 7300.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR104",
+      "name": "H-03",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 1460.0,
+      "owner_ask": 1700.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR105",
+      "name": "Emaar Square Bldg 4",
+      "location": "Burj Khalifa",
+      "property_type": "Office",
+      "area_sqft": 3283.0,
+      "owner_ask": 25300.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": false,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR106",
+      "name": "Bayswater Bay By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Shop",
+      "area_sqft": 790.7,
+      "owner_ask": 5850.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR107",
+      "name": "G-24",
+      "location": "Al Barsha South Fourth",
+      "property_type": "Shop",
+      "area_sqft": 449.2,
+      "owner_ask": 4100.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR108",
+      "name": "Water'S Edge",
+      "location": "Business Bay",
+      "property_type": "Shop",
+      "area_sqft": 717.3,
+      "owner_ask": 9050.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR109",
+      "name": "Iris Bay",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 3522.6,
+      "owner_ask": 26300.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR110",
+      "name": "Jumeirah Business Center 5",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1119.0,
+      "owner_ask": 8900.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": false,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR111",
+      "name": "Fortune Executive Tower",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 861.0,
+      "owner_ask": 3050.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR112",
+      "name": "H-03",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 954.5,
+      "owner_ask": 1100.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR113",
+      "name": "Control Tower",
+      "location": "Al Hebiah First",
+      "property_type": "Office",
+      "area_sqft": 7429.6,
+      "owner_ask": 56350.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR114",
+      "name": "Xl Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1209.0,
+      "owner_ask": 7050.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR115",
+      "name": "I Rise Tower",
+      "location": "Al Thanyah First",
+      "property_type": "Office",
+      "area_sqft": 3433.2,
+      "owner_ask": 19000.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR116",
+      "name": "C-14",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 678.1,
+      "owner_ask": 4800.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR117",
+      "name": "Court",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 2047.4,
+      "owner_ask": 19100.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR118",
+      "name": "Park Lane",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 515.6,
+      "owner_ask": 4650.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR119",
+      "name": "Sobha Creek Vista Heights - Tower B",
+      "location": "Al Merkadh",
+      "property_type": "Shop",
+      "area_sqft": 1784.8,
+      "owner_ask": 26050.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "",
+      "nearest_mall": "",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR120",
+      "name": "1 Lake Plaza",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1104.0,
+      "owner_ask": 500.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR121",
+      "name": "N 05",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 624.0,
+      "owner_ask": 2650.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR122",
+      "name": "Bay Square - 01",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1573.7,
+      "owner_ask": 17100.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR123",
+      "name": "S-01",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 495.1,
+      "owner_ask": 1050.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR124",
+      "name": "Marina Promenade Retail",
+      "location": "Marsa Dubai",
+      "property_type": "Shop",
+      "area_sqft": 1056.4,
+      "owner_ask": 10800.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Beach Residency",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR125",
+      "name": "Executive Bay-B",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 691.7,
+      "owner_ask": 3050.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR126",
+      "name": "Citadel Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 395.5,
+      "owner_ask": 2100.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR127",
+      "name": "Business Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1419.0,
+      "owner_ask": 10750.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR128",
+      "name": "Sobha Ivory 1",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 622.5,
+      "owner_ask": 3800.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR129",
+      "name": "Al Manara",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1476.0,
+      "owner_ask": 11850.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR130",
+      "name": "Al Manara",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 2123.8,
+      "owner_ask": 17500.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR131",
+      "name": "Schon Business Park",
+      "location": "Dubai Investment Park First",
+      "property_type": "Shop",
+      "area_sqft": 1199.5,
+      "owner_ask": 8300.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "DANUBE Metro Station",
+      "nearest_mall": "Ibn-e-Battuta Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR132",
+      "name": "Y-25",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 516.7,
+      "owner_ask": 2350.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR133",
+      "name": "Armada 2",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 693.8,
+      "owner_ask": 2800.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Mall Metro Station",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR134",
+      "name": "O14 Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 2200.0,
+      "owner_ask": 13150.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR135",
+      "name": "Tiffany Towers",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 917.7,
+      "owner_ask": 3950.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR136",
+      "name": "Cambridge Business Centre",
+      "location": "Nadd Hessa",
+      "property_type": "Office",
+      "area_sqft": 878.0,
+      "owner_ask": 2850.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": false,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "",
+      "nearest_mall": "",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR137",
+      "name": "Mag 214",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 629.5,
+      "owner_ask": 6050.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR138",
+      "name": "Taraf 1 Residence",
+      "location": "Al Barsha South Fourth",
+      "property_type": "Shop",
+      "area_sqft": 891.5,
+      "owner_ask": 6150.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR139",
+      "name": "Smart Heights",
+      "location": "Al Thanyah First",
+      "property_type": "Office",
+      "area_sqft": 1764.5,
+      "owner_ask": 14650.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR140",
+      "name": "Schon Business Park",
+      "location": "Dubai Investment Park First",
+      "property_type": "Office",
+      "area_sqft": 1231.6,
+      "owner_ask": 4400.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "DANUBE Metro Station",
+      "nearest_mall": "Ibn-e-Battuta Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR141",
+      "name": "Azizi Aura Residences",
+      "location": "Jabal Ali Industrial Second",
+      "property_type": "Shop",
+      "area_sqft": 727.0,
+      "owner_ask": 9600.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "UAE Exchange Metro Station",
+      "nearest_mall": "Ibn-e-Battuta Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR142",
+      "name": "Burlington Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 272.1,
+      "owner_ask": 1750.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR143",
+      "name": "V19",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 721.2,
+      "owner_ask": 3700.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR144",
+      "name": "Diamond Business Center 1 -C",
+      "location": "Al Barshaa South Third",
+      "property_type": "Office",
+      "area_sqft": 513.9,
+      "owner_ask": 2100.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Sharaf Dg Metro Station",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR145",
+      "name": "Saba 1",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 7584.4,
+      "owner_ask": 72300.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR146",
+      "name": "Jumeira Business Center 2",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 2670.0,
+      "owner_ask": 10500.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": false,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR147",
+      "name": "Bayswater Bay By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 563.8,
+      "owner_ask": 5400.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR148",
+      "name": "Regal Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1360.0,
+      "owner_ask": 11850.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR149",
+      "name": "Park Lane",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 286.6,
+      "owner_ask": 1400.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR150",
+      "name": "Bay Square - 12",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1668.5,
+      "owner_ask": 23900.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR151",
+      "name": "Citadel Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 511.8,
+      "owner_ask": 1450.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR152",
+      "name": "Lincoln Park B",
+      "location": "Al Barshaa South Third",
+      "property_type": "Shop",
+      "area_sqft": 752.5,
+      "owner_ask": 4650.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Sharaf Dg Metro Station",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR153",
+      "name": "Almas Tower",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 3142.6,
+      "owner_ask": 28350.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR154",
+      "name": "The Residences At Marina Gate 1",
+      "location": "Marsa Dubai",
+      "property_type": "Shop",
+      "area_sqft": 2726.4,
+      "owner_ask": 32300.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": false,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR155",
+      "name": "Schon Business Park",
+      "location": "Dubai Investment Park First",
+      "property_type": "Office",
+      "area_sqft": 1150.8,
+      "owner_ask": 2350.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": false
+      },
+      "nearest_metro": "DANUBE Metro Station",
+      "nearest_mall": "Ibn-e-Battuta Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR156",
+      "name": "The Binary By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1249.6,
+      "owner_ask": 11350.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR157",
+      "name": "Emaar Square Bldg 1",
+      "location": "Burj Khalifa",
+      "property_type": "Office",
+      "area_sqft": 3713.6,
+      "owner_ask": 67750.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR158",
+      "name": "Jumairah Bay Tower-X3",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1136.3,
+      "owner_ask": 6450.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR159",
+      "name": "Saba 1",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 2495.3,
+      "owner_ask": 29150.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR160",
+      "name": "Dubai Marina Towers - Retail",
+      "location": "Marsa Dubai",
+      "property_type": "Shop",
+      "area_sqft": 7471.0,
+      "owner_ask": 18200.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR161",
+      "name": "Viewz 2 By Danube",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 954.9,
+      "owner_ask": 9700.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR162",
+      "name": "Fortune Executive Tower",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 482.6,
+      "owner_ask": 3900.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR163",
+      "name": "M-07",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 850.4,
+      "owner_ask": 2850.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR164",
+      "name": "Marinascape",
+      "location": "Marsa Dubai",
+      "property_type": "Shop",
+      "area_sqft": 2808.9,
+      "owner_ask": 16400.0,
+      "availability_months": 12,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Marina",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR165",
+      "name": "Silver Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1059.3,
+      "owner_ask": 4950.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR166",
+      "name": "Dubai Star",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 887.0,
+      "owner_ask": 2150.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": false,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR167",
+      "name": "Tiffany Towers",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1044.5,
+      "owner_ask": 5650.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR168",
+      "name": "Plazzo Heights",
+      "location": "Al Barsha South Fourth",
+      "property_type": "Shop",
+      "area_sqft": 431.9,
+      "owner_ask": 2900.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR169",
+      "name": "Detroit House",
+      "location": "Al Hebiah First",
+      "property_type": "Office",
+      "area_sqft": 1420.3,
+      "owner_ask": 5750.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR170",
+      "name": "Q-02",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 516.7,
+      "owner_ask": 2800.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR171",
+      "name": "Iris Bay",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1399.0,
+      "owner_ask": 9250.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR172",
+      "name": "Business Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1199.4,
+      "owner_ask": 4550.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR173",
+      "name": "One Business Bay By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 3849.9,
+      "owner_ask": 35600.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR174",
+      "name": "The Onyx - Tower 2",
+      "location": "Al Thanyah Third",
+      "property_type": "Office",
+      "area_sqft": 1583.7,
+      "owner_ask": 10150.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR175",
+      "name": "Viewz 2 By Danube",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 3044.0,
+      "owner_ask": 28350.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR176",
+      "name": "N 05",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 730.0,
+      "owner_ask": 2650.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR177",
+      "name": "Elysee Heights",
+      "location": "Al Barsha South Fourth",
+      "property_type": "Shop",
+      "area_sqft": 631.5,
+      "owner_ask": 9350.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR178",
+      "name": "The Exchange Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 909.2,
+      "owner_ask": 3650.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR179",
+      "name": "S-05",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 505.9,
+      "owner_ask": 2050.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR180",
+      "name": "The Binary By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 893.9,
+      "owner_ask": 5250.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR181",
+      "name": "Marina Plaza",
+      "location": "Marsa Dubai",
+      "property_type": "Office",
+      "area_sqft": 4301.0,
+      "owner_ask": 47650.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Mall Metro Station",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR182",
+      "name": "Jumairah Bay Tower-X1-1",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 505.9,
+      "owner_ask": 4700.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR183",
+      "name": "The Exchange Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1879.6,
+      "owner_ask": 12850.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR184",
+      "name": "Diamond Business Center 1 -B",
+      "location": "Al Barshaa South Third",
+      "property_type": "Shop",
+      "area_sqft": 712.6,
+      "owner_ask": 5750.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Sharaf Dg Metro Station",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR185",
+      "name": "Samana Greens",
+      "location": "Al Barshaa South Third",
+      "property_type": "Shop",
+      "area_sqft": 985.2,
+      "owner_ask": 4750.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Sharaf Dg Metro Station",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR186",
+      "name": "Bay Square - 08",
+      "location": "Business Bay",
+      "property_type": "Shop",
+      "area_sqft": 483.2,
+      "owner_ask": 10000.0,
+      "availability_months": 12,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR187",
+      "name": "The Light 1",
+      "location": "Al Barshaa South Third",
+      "property_type": "Office",
+      "area_sqft": 629.1,
+      "owner_ask": 5250.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Sharaf Dg Metro Station",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR188",
+      "name": "Y-08",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 1044.1,
+      "owner_ask": 3700.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR189",
+      "name": "Al Manara",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1664.4,
+      "owner_ask": 12200.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR190",
+      "name": "Indigo Icon",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1177.0,
+      "owner_ask": 5600.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Mall Metro Station",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR191",
+      "name": "Hds Tower",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 486.9,
+      "owner_ask": 2500.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Mall Metro Station",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR192",
+      "name": "Mazaya Business Avenue Aa1",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1693.8,
+      "owner_ask": 10500.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR193",
+      "name": "Bayswater Bay By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1473.6,
+      "owner_ask": 29450.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR194",
+      "name": "Mazaya Business Avenue Bb2",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1680.2,
+      "owner_ask": 5950.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR195",
+      "name": "Sobha Hartland Waves Grande",
+      "location": "Al Merkadh",
+      "property_type": "Shop",
+      "area_sqft": 949.3,
+      "owner_ask": 12200.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR196",
+      "name": "Silver Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 769.0,
+      "owner_ask": 10100.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR197",
+      "name": "Xl Tower",
+      "location": "Business Bay",
+      "property_type": "Shop",
+      "area_sqft": 1166.0,
+      "owner_ask": 17000.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR198",
+      "name": "Bay Square - 11",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1002.0,
+      "owner_ask": 7800.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR199",
+      "name": "Binghatti Amber",
+      "location": "Al Barsha South Fourth",
+      "property_type": "Shop",
+      "area_sqft": 1067.6,
+      "owner_ask": 10700.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR200",
+      "name": "Wind One",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1494.1,
+      "owner_ask": 6650.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR201",
+      "name": "Latifa Tower",
+      "location": "Trade Center First",
+      "property_type": "Office",
+      "area_sqft": 2920.5,
+      "owner_ask": 18650.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Emirates Towers Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR202",
+      "name": "Iris Bay",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1067.0,
+      "owner_ask": 5550.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR203",
+      "name": "Dana 2",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 541.6,
+      "owner_ask": 3750.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR204",
+      "name": "Xl Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1485.0,
+      "owner_ask": 11600.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR205",
+      "name": "Diamond Business Center 2",
+      "location": "Al Barshaa South Third",
+      "property_type": "Office",
+      "area_sqft": 494.6,
+      "owner_ask": 2550.0,
+      "availability_months": 12,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Sharaf Dg Metro Station",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR206",
+      "name": "Bay Square - 08",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1027.0,
+      "owner_ask": 9500.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR207",
+      "name": "Al Manara",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1290.0,
+      "owner_ask": 10450.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR208",
+      "name": "Iris Bay",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1241.7,
+      "owner_ask": 4850.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR209",
+      "name": "Marina Diamond - A",
+      "location": "Marsa Dubai",
+      "property_type": "Shop",
+      "area_sqft": 5528.0,
+      "owner_ask": 15300.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Marina",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR210",
+      "name": "Azizi Riviera 48",
+      "location": "Al Merkadh",
+      "property_type": "Shop",
+      "area_sqft": 420.3,
+      "owner_ask": 10300.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR211",
+      "name": "Belvedere",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 1991.9,
+      "owner_ask": 10850.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR212",
+      "name": "Y-15",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 505.9,
+      "owner_ask": 3200.0,
+      "availability_months": 12,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR213",
+      "name": "The Binary By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 883.1,
+      "owner_ask": 7300.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR214",
+      "name": "Silver Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 959.3,
+      "owner_ask": 4750.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR215",
+      "name": "Jumeira Business Center 2",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1130.0,
+      "owner_ask": 5550.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR216",
+      "name": "International Business Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 774.8,
+      "owner_ask": 5400.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR217",
+      "name": "I Rise Tower",
+      "location": "Al Thanyah First",
+      "property_type": "Office",
+      "area_sqft": 871.7,
+      "owner_ask": 4950.0,
+      "availability_months": 12,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR218",
+      "name": "Icon 1",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 1301.7,
+      "owner_ask": 7600.0,
+      "availability_months": 1,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR219",
+      "name": "Smart Heights",
+      "location": "Al Thanyah First",
+      "property_type": "Office",
+      "area_sqft": 1607.5,
+      "owner_ask": 9200.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR220",
+      "name": "Jumeirah Business Center 5",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 3154.0,
+      "owner_ask": 20400.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR221",
+      "name": "Bay Square - 04",
+      "location": "Business Bay",
+      "property_type": "Shop",
+      "area_sqft": 1667.5,
+      "owner_ask": 13950.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR222",
+      "name": "Grosvenor Business Tower",
+      "location": "Al Thanyah First",
+      "property_type": "Office",
+      "area_sqft": 1638.0,
+      "owner_ask": 8350.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR223",
+      "name": "Palladium",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 2555.0,
+      "owner_ask": 13800.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR224",
+      "name": "X-15",
+      "location": "Al Warsan First",
+      "property_type": "Shop",
+      "area_sqft": 505.9,
+      "owner_ask": 1900.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Rashidiya Metro Station",
+      "nearest_mall": "City Centre Mirdif",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR225",
+      "name": "Jumairah Bay Tower-X2",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 596.4,
+      "owner_ask": 2700.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR226",
+      "name": "U-Bora Tower 3",
+      "location": "Business Bay",
+      "property_type": "Shop",
+      "area_sqft": 3154.5,
+      "owner_ask": 23000.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR227",
+      "name": "Control Tower",
+      "location": "Al Hebiah First",
+      "property_type": "Office",
+      "area_sqft": 1766.5,
+      "owner_ask": 5700.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR228",
+      "name": "The Residences At Marina Gate 1",
+      "location": "Marsa Dubai",
+      "property_type": "Shop",
+      "area_sqft": 1927.9,
+      "owner_ask": 22850.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR229",
+      "name": "Azizi Riviera 19",
+      "location": "Al Merkadh",
+      "property_type": "Shop",
+      "area_sqft": 684.5,
+      "owner_ask": 14800.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR230",
+      "name": "The Exchange Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 2138.5,
+      "owner_ask": 7000.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR231",
+      "name": "Park Lane",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 740.0,
+      "owner_ask": 9600.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR232",
+      "name": "Executive Bay-B",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1132.6,
+      "owner_ask": 22450.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR233",
+      "name": "Bayswater Bay By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Shop",
+      "area_sqft": 945.4,
+      "owner_ask": 9650.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR234",
+      "name": "The Residence At Marina Gate 2",
+      "location": "Marsa Dubai",
+      "property_type": "Shop",
+      "area_sqft": 1935.3,
+      "owner_ask": 22900.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Marina Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR235",
+      "name": "Iris Bay",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 2836.0,
+      "owner_ask": 23150.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR236",
+      "name": "Smart Heights",
+      "location": "Al Thanyah First",
+      "property_type": "Office",
+      "area_sqft": 1345.0,
+      "owner_ask": 13000.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR237",
+      "name": "Vision Tower - 1",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 6080.4,
+      "owner_ask": 49300.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR238",
+      "name": "One Business Bay By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 3394.0,
+      "owner_ask": 33850.0,
+      "availability_months": 2,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR239",
+      "name": "The Bridge",
+      "location": "Al Hebiah Fourth",
+      "property_type": "Office",
+      "area_sqft": 274.5,
+      "owner_ask": 3250.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Dubai Internet City",
+      "nearest_mall": "Mall of the Emirates",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR240",
+      "name": "Lakeshore Tower 1",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Shop",
+      "area_sqft": 1265.7,
+      "owner_ask": 8300.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR241",
+      "name": "Silver Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1130.6,
+      "owner_ask": 3150.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR242",
+      "name": "Sobha Hartland - Crest Grande",
+      "location": "Al Merkadh",
+      "property_type": "Shop",
+      "area_sqft": 733.8,
+      "owner_ask": 10700.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR243",
+      "name": "Bay Square - 01",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1442.9,
+      "owner_ask": 8100.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR244",
+      "name": "International Business Tower",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 1248.8,
+      "owner_ask": 6700.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR245",
+      "name": "Jumeirah Business Centre 1",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1097.1,
+      "owner_ask": 9450.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR246",
+      "name": "Gold Tower",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 1022.0,
+      "owner_ask": 5900.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "Jumeirah Lakes Towers",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR247",
+      "name": "Azizi Rviera Beachfront - Podium",
+      "location": "Al Merkadh",
+      "property_type": "Shop",
+      "area_sqft": 1414.7,
+      "owner_ask": 45650.0,
+      "availability_months": 12,
+      "facilities": {
+        "parking": false,
+        "electricity": false,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Buj Khalifa Dubai Mall Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR248",
+      "name": "1 Lake Plaza",
+      "location": "Al Thanyah Fifth",
+      "property_type": "Office",
+      "area_sqft": 672.5,
+      "owner_ask": 2700.0,
+      "availability_months": 6,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Damac Properties",
+      "nearest_mall": "Marina Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR249",
+      "name": "Al Manara",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 2239.8,
+      "owner_ask": 15700.0,
+      "availability_months": 9,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": false,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR250",
+      "name": "One Business Bay By Omniyat",
+      "location": "Business Bay",
+      "property_type": "Office",
+      "area_sqft": 4515.7,
+      "owner_ask": 31600.0,
+      "availability_months": 4,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "Business Bay Metro Station",
+      "nearest_mall": "Dubai Mall",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR301",
+      "name": "azizi Tulip",
+      "location": "Dubai Marina",
+      "property_type": "Office",
+      "area_sqft": 1500.0,
+      "owner_ask": 40000.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "",
+      "nearest_mall": "",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR302",
+      "name": "azizi star",
+      "location": "Furjan",
+      "property_type": "shop",
+      "area_sqft": 1500.0,
+      "owner_ask": 40000.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": true,
+        "internet": true,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "",
+      "nearest_mall": "",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR405",
+      "name": "Manara",
+      "location": "Al karama",
+      "property_type": "Office",
+      "area_sqft": 1000.0,
+      "owner_ask": 65000.0,
+      "availability_months": 12,
+      "facilities": {
+        "parking": false,
+        "electricity": true,
+        "internet": false,
+        "washroom": true,
+        "lighting": true
+      },
+      "nearest_metro": "",
+      "nearest_mall": "",
+      "status": "Vacant"
+    },
+    {
+      "property_id": "SR503",
+      "name": "SIUBLDG",
+      "location": "knowledge park",
+      "property_type": "Office",
+      "area_sqft": 1000.0,
+      "owner_ask": 30000.0,
+      "availability_months": 3,
+      "facilities": {
+        "parking": true,
+        "electricity": false,
+        "internet": false,
+        "washroom": true,
+        "lighting": false
+      },
+      "nearest_metro": "",
+      "nearest_mall": "",
+      "status": "Vacant"
+    }
+  ]
+}
